@@ -224,7 +224,7 @@ const CHARS = [
 
   // AUTRES
   {n:"Aisslinger Wernarr", r:"Arrancar", sx:"M", chapter:"44", arc:"Le Shinigami Remplaçant (1)", af:"Armée d'Aizen", d:2, st:"Mort", hc:"Noir", bday:"23/11", w:0, l:1, draw:0, img:"assets/personnages/aisslinger-wernarr.png"},
-  {n:"Demoura Zodd", r:"Arrancar", sx:"M", chapter:"241", arc:"Arrancar : Invasion du Hueco Mundo (3.2)", af:"Armée d'Aizen", d:2, st:"Mort", hc:"Chauve", bday:"27/07", w:0, l:1, draw:0, img:"assets/personnages/demoura-zodd.png"},
+  {n:"Demoura Zodd", r:"Arrancar", sx:"M", chapter:"241", arc:"Arrancar : Invasion du Hueco Mundo (3.2)", af:"Armée d'Aizen", d:2, st:"Mort", hc:"Noir", bday:"27/07", w:0, l:1, draw:0, img:"assets/personnages/demoura-zodd.png"},
   
   // ============================================================
   // HOLLOWS
