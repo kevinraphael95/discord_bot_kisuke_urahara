@@ -204,7 +204,7 @@ const CHARS = [
 
   // FRACCIÓN DE SZAYELAPORRO
   {n:"Lumina", r:"Arrancar", sx:"F", chapter:"269", arc:"Arrancar : Invasion du Hueco Mundo (3.2)", af:"Fracción", d:2, st:"Mort", hc:"Chauve", bday:"??/??", w:0, l:1, draw:0, img:"assets/personnages/lumina-verona.png"},
-  {n:"Verona", r:"Arrancar", sx:"F", chapter:"269", arc:"Arrancar : Invasion du Hueco Mundo (3.2)", af:"Fracción", d:2, st:"Vivant", hc:"Chauve", bday:"??/??", w:0, l:0, draw:0, img:"assets/personnages/lumina-verona.png"},
+  {n:"Verona", r:"Arrancar", sx:"M", chapter:"269", arc:"Arrancar : Invasion du Hueco Mundo (3.2)", af:"Fracción", d:2, st:"Vivant", hc:"Chauve", bday:"??/??", w:0, l:0, draw:0, img:"assets/personnages/lumina-verona.png"},
   {n:"Medazeppi", r:"Arrancar", sx:"M", chapter:"272", arc:"Arrancar : Invasion du Hueco Mundo (3.2)", af:"Fracción", d:2, st:"Mort", hc:"Chauve", bday:"??/??", w:0, l:1, draw:0, img:"assets/personnages/medazeppi.png"},
 
   // FRACCIÓN DE NNOITRA
