@@ -523,8 +523,9 @@ body.survival-mode .sbar { display: flex; }
 .rbanner.lose .rttl { color: var(--ko-tx); }
 .rchar {
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: clamp(30px, 4.5vw, 48px);
   font-weight: 800;
+  line-height: 1.1;
   color: var(--accent);
 }
 .rdesc { font-size: 14px; color: var(--fg-soft); line-height: 1.6; }
@@ -829,7 +830,7 @@ body.survival-mode .sbar { display: flex; }
   .rbanner-left, .send-left { height: 180px; }
   .rbanner-right, .send-right { padding: 16px; gap: 8px; }
   .rttl, .se-t { font-size: 18px; }
-  .rchar { font-size: 15px; }
+  .rchar { font-size: 26px; }
   .rdesc, .se-s { font-size: 13px; }
   .ntmr { font-size: 11px; }
 
