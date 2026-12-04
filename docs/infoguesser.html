@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Info Guesser — Meilleur premier essai — Kisuke Urahara</title>
+<script>
+  (function() {
+    const saved = localStorage.getItem('theme');
+    const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', saved || system);
+  })();
+</script>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/nav.js" defer></script>
+<script src="js/theme.js" defer></script>
+<script src="js/data.js"></script>
+<style>
+.ig{max-width:1100px;margin:0 auto;padding:24px 20px 80px;display:flex;flex-direction:column;gap:20px}
+.ig h1{font-family:var(--font-display);font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:800;text-align:center;color:var(--fg)}
+.ig h1 em{font-style:normal;color:var(--accent)}
+.ig h2{font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--fg);margin:0 0 10px}
+.ig .sub{text-align:center;color:var(--fg-mute);font-size:13px;margin-top:-10px}
+.card-b{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.kpi small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-mute)}
+.kpi b{display:block;font-family:var(--font-display);font-size:22px;color:var(--accent);margin:4px 0 2px;line-height:1.15}
+.kpi span{font-size:12px;color:var(--fg-soft)}
+.prog{height:6px;background:var(--bg-soft);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pick{display:flex;gap:8px;margin-bottom:14px}
+.pick input{flex:1;background:var(--bg-soft);border:1px solid var(--line-2);color:var(--fg);border-radius:var(--radius-sm);padding:10px 14px;font:inherit;font-size:14px}
+.pick button,.chip{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);padding:0 16px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.det{display:grid;grid-template-columns:150px 1fr;gap:18px}
+.det img{width:150px;height:190px;object-fit:cover;object-position:top center;border-radius:var(--radius-sm);border:1px solid var(--line-2);background:var(--bg-soft)}
+.det h3{font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--accent);margin:0 0 8px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.mini div{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px;font-size:11px;color:var(--fg-mute);text-transform:uppercase;letter-spacing:.05em}
+.mini div b{display:block;font-size:17px;color:var(--fg);text-transform:none;letter-spacing:0;margin-top:2px}
+.bar{display:grid;grid-template-columns:130px 1fr 64px;align-items:center;gap:8px;font-size:12px;color:var(--fg-soft);margin:4px 0}
+.bar>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t{height:12px;background:var(--bg-soft);border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.bar .t i.g{background:var(--gold)}
+.bar em{font-style:normal;text-align:right;font-weight:700;color:var(--fg)}
+.note{font-size:12px;color:var(--fg-mute);line-height:1.6}
+.tools{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.tools input{flex:1;min-width:200px;background:var(--bg-soft);border:1px solid var(--line-2);color:var(--fg);border-radius:var(--radius-sm);padding:9px 12px;font:inherit;font-size:13px}
+.tw2{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:var(--radius-sm)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:860px}
+th{position:sticky;top:0;background:var(--bg-card);color:var(--fg-mute);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;text-align:left;cursor:pointer;border-bottom:1px solid var(--line-2);white-space:nowrap}
+th:hover{color:var(--accent)}
+td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--fg-soft);white-space:nowrap}
+tr.r{cursor:pointer}tr.r:hover td{background:var(--accent-soft)}
+td.n{color:var(--fg);font-weight:700}
+@media(max-width:760px){.row2,.det{grid-template-columns:1fr}.det img{width:120px;height:150px}.bar{grid-template-columns:90px 1fr 56px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" data-nav="index">
+      <span class="nav-logo-mark"><img src="assets/kisuke.jpg" alt="Kisuke"></span>
+      Kisuke Urahara
+    </a>
+    <ul class="nav-links">
+      <li><a data-nav="install">Installation</a></li>
+      <li><a data-nav="commandes">Commandes</a></li>
+      <li><a data-nav="guesser">Guesser</a></li>
+      <li><a data-nav="minijeux">Mini-jeux</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeBtn" aria-label="Changer le thème"></button>
+      <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a data-nav="install">Installation</a><a data-nav="commandes">Commandes</a>
+  <a data-nav="guesser">Guesser</a><a data-nav="minijeux">Mini-jeux</a>
+</div>
+
+<main class="ig">
+  <h1>Info <em>Guesser</em></h1>
+  <p class="sub">Quel personnage choisir en premier ? Tout est calculé en direct à partir de data.js.</p>
+
+  <div class="card-b" id="loading">
+    <div class="note" id="ptxt">Calcul en cours…</div>
+    <div class="prog"><i id="pbar"></i></div>
+  </div>
+
+  <div id="out" style="display:none;flex-direction:column;gap:20px">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card-b">
+      <h2>Analyser un premier essai</h2>
+      <div class="pick">
+        <input id="q" list="names" placeholder="Tape un nom de personnage…" autocomplete="off">
+        <datalist id="names"></datalist>
+        <button id="go">Analyser</button>
+      </div>
+      <div id="detail"></div>
+    </div>
+
+    <div class="row2">
+      <div class="card-b">
+        <h2>Cibles les plus difficiles</h2>
+        <p class="note">Taille moyenne du groupe restant quand c'est ce personnage qu'il faut trouver (tous premiers essais confondus).</p>
+        <div id="hard"></div>
+      </div>
+      <div class="card-b">
+        <h2>Cibles les plus faciles</h2>
+        <p class="note">Les personnages qui se démarquent le plus des autres.</p>
+        <div id="easy"></div>
+      </div>
+    </div>
+
+    <div class="card-b">
+      <h2>Quelles colonnes donnent le plus d'information ?</h2>
+      <p class="note">Entropie du feedback (en bits) sur toutes les paires de personnages : plus c'est haut, plus la colonne aide à départager. Valeur à droite : % de cases vertes.</p>
+      <div id="cols"></div>
+    </div>
+
+    <div class="card-b">
+      <h2>Classement complet</h2>
+      <div class="tools"><input id="flt" placeholder="Filtrer (nom, race, affiliation, arc…)"></div>
+      <div class="tw2"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+      <p class="note" style="margin-top:10px">Clique sur un titre pour trier, sur une ligne pour l'analyser en détail.</p>
+    </div>
+
+    <div class="card-b note">
+      <b>Méthode.</b> Pour chaque premier essai possible, on compare avec les autres personnages (même logique que le jeu : couleurs et flèches) et on regroupe les cibles qui donnent exactement le même feedback.
+      « Restants » = taille moyenne du groupe dans lequel on se retrouve après le premier essai. « Essais (sim.) » = nombre moyen d'essais pour trouver, en jouant ensuite le meilleur coup possible à chaque tour.
+      Un joueur humain fera un peu moins bien que cette simulation.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner"><span>© kevinraphael95 · MIT License</span></div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const f2=x=>x.toFixed(2);
+const COLS=['Race','Sexe','Arc','Affil.','Force','Statut','Cheveux','Anniv.','Combats'];
+const ARC_ORDER=['Le Shinigami Remplaçant (1)',"Soul Society : L'Invasion (2.1)",'Soul Society : Le Sauvetage (2.2)','Arrancar : Invasion du monde des humains (3.1)','Arrancar : Invasion du Hueco Mundo (3.2)','Turn Back The Pendulum (3.3)','Arrancar : Bataille de Karakura (3.4)','Arc Fullbringers (4)','Guerre Sanglante de Mille Ans (5)','NO BREATHES FROM HELL (6)'];
+function b2d(b){if(!b||b==='??/??')return null;const p=b.split('/');const d=+p[0],mo=+p[1];if(isNaN(d)||isNaN(mo))return null;return [0,31,59,90,120,151,181,212,243,273,304,334][mo-1]+d}
+// Même logique que cmp() dans guesser.js. Sortie : [état, flèche] par colonne (c=vert, y=jaune, w=rouge)
+function cmp(m,t){
+  const dd=Math.abs(m.d-t.d),dw=Math.abs(m.w-t.w),sameBd=m.bday===t.bday;
+  const sameMo=m.bday!=='??/??'&&t.bday!=='??/??'&&m.bday.slice(3)===t.bday.slice(3);
+  let bd='';const a=b2d(m.bday),b=b2d(t.bday);
+  if(!sameBd&&a!==null&&b!==null)bd=a<b?'▲':'▼';
+  const mi=ARC_ORDER.indexOf(m.arc),ti=ARC_ORDER.indexOf(t.arc);
+  return [
+    [m.r===t.r?'c':'w',''],[m.sx===t.sx?'c':'w',''],
+    [m.arc===t.arc?'c':(mi>=0&&ti>=0&&Math.abs(mi-ti)===1)?'y':'w',m.arc===t.arc?'':(mi<0||ti<0)?'':mi<ti?'▲':'▼'],
+    [m.af===t.af?'c':'w',''],
+    [m.d===t.d?'c':dd===1?'y':'w',m.d<t.d?'▲':m.d>t.d?'▼':''],
+    [m.st===t.st?'c':'w',''],[m.hc===t.hc?'c':'w',''],
+    [sameBd?'c':sameMo?'y':'w',sameBd?'':bd],
+    [(m.w===t.w&&m.l===t.l)?'c':dw<=2?'y':'w',m.w<t.w?'▲':m.w>t.w?'▼':'']
+  ];
+}
+const N=CHARS.length, P=[], ids=new Map(), colK=COLS.map(()=>new Map()), colG=COLS.map(()=>0);
+let R=[], diff=new Float64Array(N), sortKey='rk', sortDir=1, sel=0;
+
+// ── Étape 1 : matrice des feedbacks ──
+for(let g=0;g<N;g++){
+  const row=new Int32Array(N);
+  for(let t=0;t<N;t++){
+    if(g===t){row[t]=0;continue}
+    const f=cmp(CHARS[g],CHARS[t]);
+    f.forEach((x,i)=>{const k=x[0]+x[1];colK[i].set(k,(colK[i].get(k)||0)+1);if(x[0]==='c')colG[i]++});
+    const key=f.map(x=>x[0]+x[1]).join('');
+    let id=ids.get(key);if(!id){id=ids.size+1;ids.set(key,id)}
+    row[t]=id;
+  }
+  P.push(row);
+}
+const NP=ids.size+1, cnt=new Int32Array(NP), stamp=new Int32Array(NP); let st=0;
+function bestGuess(cand){
+  let best=0,bs=1e18;
+  for(let h=0;h<N;h++){
+    st++;let s=0;const row=P[h];
+    for(const c of cand){const p=row[c];if(stamp[p]!==st){stamp[p]=st;cnt[p]=0}s+=2*cnt[p]+1;cnt[p]++}
+    if(cand.includes(h))s-=.5;
+    if(s<bs){bs=s;best=h}
+  }
+  return best;
+}
+function sim(first){
+  let tot=0,worst=0;const dist=[0,0,0,0,0];
+  for(let t=0;t<N;t++){
+    let cand=[...Array(N).keys()],g=first,n=0;
+    while(n<12){
+      n++;if(g===t)break;
+      const pat=P[g][t],gg=g;
+      cand=cand.filter(c=>P[gg][c]===pat);
+      g=cand.length===1?cand[0]:bestGuess(cand);
+    }
+    tot+=n;worst=Math.max(worst,n);dist[Math.min(n,4)]++;
+  }
+  return {avg:tot/N,worst,dist};
+}
+
+// ── Étape 2 : statistiques par premier essai ──
+for(let g=0;g<N;g++){
+  const m=new Map();
+  for(let t=0;t<N;t++)m.set(P[g][t],(m.get(P[g][t])||0)+1);
+  let sq=0,mx=0;for(const v of m.values()){sq+=v*v;if(v>mx)mx=v}
+  for(let t=0;t<N;t++)if(t!==g)diff[t]+=m.get(P[g][t]);
+  R.push({g,c:CHARS[g],exp:sq/N,groups:m.size,max:mx,avg:null,worst:null,dist:null});
+}
+for(let t=0;t<N;t++)diff[t]/=(N-1);
+
+// ── Étape 3 : simulation (asynchrone pour ne pas figer la page) ──
+let gi=0;
+function step(){
+  const end=Math.min(N,gi+6);
+  for(;gi<end;gi++){const s=sim(gi);Object.assign(R[gi],s)}
+  $('pbar').style.width=(gi/N*100)+'%';$('ptxt').textContent=`Simulation des parties… ${gi}/${N}`;
+  if(gi<N)setTimeout(step,0);else finish();
+}
+setTimeout(step,20);
+
+function rank(key){const o=R.map((r,i)=>i).sort((a,b)=>R[a][key]-R[b][key]);const rk=Array(N);o.forEach((i,k)=>rk[i]=k+1);return rk}
+function finish(){
+  const rE=rank('exp'),rA=rank('avg');
+  R.forEach((r,i)=>{r.rk=rE[i];r.rkA=rA[i]});
+  const byE=[...R].sort((a,b)=>a.exp-b.exp),byA=[...R].sort((a,b)=>a.avg-b.avg||a.exp-b.exp);
+  const b=byE[0],ba=byA[0],w=byE[N-1];
+  $('kpis').innerHTML=
+    `<div class="kpi"><small>Meilleur premier essai</small><b>${esc(b.c.n)}</b><span>${f2(b.exp)} candidats restants en moyenne</span></div>
+     <div class="kpi"><small>Meilleure partie simulée</small><b>${f2(ba.avg)} essais</b><span>en commençant par ${esc(ba.c.n)}</span></div>
+     <div class="kpi"><small>Pire premier essai</small><b>${esc(w.c.n)}</b><span>${f2(w.exp)} candidats restants</span></div>
+     <div class="kpi"><small>Personnages analysés</small><b>${N}</b><span>${ids.size} feedbacks différents possibles</span></div>`;
+  $('names').innerHTML=CHARS.map(c=>`<option value="${esc(c.n)}">`).join('');
+  const dl=[...Array(N).keys()].sort((a,b)=>diff[b]-diff[a]);
+  const bars=(arr,mx)=>arr.map(i=>`<div class="bar"><span>${esc(CHARS[i].n)}</span><span class="t"><i class="g" style="width:${diff[i]/mx*100}%"></i></span><em>${f2(diff[i])}</em></div>`).join('');
+  const mxd=diff[dl[0]];
+  $('hard').innerHTML=bars(dl.slice(0,10),mxd);
+  $('easy').innerHTML=bars(dl.slice(-10).reverse(),mxd);
+  const tot=N*(N-1);
+  const cs=COLS.map((n,i)=>{let H=0;for(const v of colK[i].values()){const p=v/tot;H-=p*Math.log2(p)}return {n,H,g:colG[i]/tot}}).sort((a,b)=>b.H-a.H);
+  $('cols').innerHTML=cs.map(c=>`<div class="bar"><span>${c.n}</span><span class="t"><i style="width:${c.H/cs[0].H*100}%"></i></span><em>${f2(c.H)} · ${Math.round(c.g*100)}%</em></div>`).join('');
+  sel=b.g;detail();drawTable();
+  $('loading').style.display='none';$('out').style.display='flex';
+}
+
+function detail(){
+  const r=R[sel],c=r.c,row=P[sel];
+  const m=new Map();for(let t=0;t<N;t++)m.set(row[t],(m.get(row[t])||0)+1);
+  const sizes={};for(const v of m.values())sizes[v]=(sizes[v]||0)+v;
+  const keys=Object.keys(sizes).map(Number).sort((a,b)=>a-b);
+  const mxS=Math.max(...keys.map(k=>sizes[k]));
+  let big=null;for(const [id,v] of m)if(v===r.max){big=id;break}
+  const bigNames=[];for(let t=0;t<N;t++)if(row[t]===big)bigNames.push(CHARS[t].n);
+  const dn=r.dist.slice(1).map((v,i)=>`<div class="bar"><span>${i===3?'4 essais ou +':(i+1)+' essai'+(i?'s':'')}</span><span class="t"><i style="width:${v/N*100}%"></i></span><em>${v}</em></div>`).join('');
+  $('detail').innerHTML=
+   `<div class="det"><img src="${esc(c.img||'')}" alt="${esc(c.n)}" onerror="this.style.visibility='hidden'">
+    <div><h3>${esc(c.n)}</h3>
+    <div class="mini">
+      <div>Rang (restants)<b>${r.rk}/${N}</b></div><div>Rang (partie)<b>${r.rkA}/${N}</b></div>
+      <div>Restants (moy.)<b>${f2(r.exp)}</b></div><div>Groupes<b>${r.groups}</b></div>
+      <div>Plus gros groupe<b>${r.max}</b></div><div>Essais (sim.)<b>${f2(r.avg)}</b></div><div>Pire cas<b>${r.worst}</b></div>
+    </div></div></div>
+    <div class="row2" style="margin-top:14px">
+      <div><h2 style="font-size:14px">Parties simulées après ce premier essai</h2>${dn}</div>
+      <div><h2 style="font-size:14px">Cibles selon la taille de leur groupe</h2>
+        ${keys.slice(0,8).map(k=>`<div class="bar"><span>groupe de ${k}</span><span class="t"><i class="g" style="width:${sizes[k]/mxS*100}%"></i></span><em>${sizes[k]}</em></div>`).join('')}
+      </div>
+    </div>
+    <p class="note" style="margin-top:10px"><b>Pire groupe (${r.max}) :</b> ${bigNames.map(esc).join(', ')}</p>`;
+}
+
+const HEAD=[['rk','#'],['n','Personnage'],['exp','Restants'],['groups','Groupes'],['max','Max'],['avg','Essais (sim.)'],['worst','Pire'],['r','Race'],['af','Affil.'],['d','Force'],['st','Statut'],['hc','Cheveux']];
+function val(r,k){return ['n','r','af','d','st','hc'].includes(k)?r.c[k]:r[k]}
+function drawTable(){
+  $('thead').innerHTML='<tr>'+HEAD.map(([k,l])=>`<th data-k="${k}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
+  const q=norm($('flt').value);
+  const rows=R.filter(r=>!q||norm([r.c.n,r.c.r,r.c.af,r.c.arc,r.c.st,r.c.hc].join(' ')).includes(q))
+    .sort((a,b)=>{const x=val(a,sortKey),y=val(b,sortKey);return (typeof x==='string'?x.localeCompare(y):x-y)*sortDir||a.rk-b.rk});
+  $('tbody').innerHTML=rows.map(r=>`<tr class="r" data-g="${r.g}"><td>${r.rk}</td><td class="n">${esc(r.c.n)}</td><td>${f2(r.exp)}</td><td>${r.groups}</td><td>${r.max}</td><td>${f2(r.avg)}</td><td>${r.worst}</td><td>${esc(r.c.r)}</td><td>${esc(r.c.af)}</td><td>${r.c.d}</td><td>${esc(r.c.st)}</td><td>${esc(r.c.hc)}</td></tr>`).join('');
+}
+$('thead').addEventListener('click',e=>{const k=e.target.closest('th')?.dataset.k;if(!k)return;sortDir=sortKey===k?-sortDir:1;sortKey=k;drawTable()});
+$('tbody').addEventListener('click',e=>{const g=e.target.closest('tr')?.dataset.g;if(g===undefined)return;sel=+g;detail();$('detail').scrollIntoView({behavior:'smooth',block:'center'})});
+$('flt').addEventListener('input',drawTable);
+function pick(){const v=norm($('q').value);const i=CHARS.findIndex(c=>norm(c.n)===v||(c.alias&&[].concat(c.alias).some(a=>norm(a)===v)));if(i>=0){sel=i;detail()}else $('q').style.borderColor='var(--ko-bd)';setTimeout(()=>$('q').style.borderColor='',1200)}
+$('go').addEventListener('click',pick);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')pick()});
+$('q').addEventListener('change',pick);
+</script>
+</body>
+</html>
