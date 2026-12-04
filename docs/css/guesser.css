@@ -628,6 +628,12 @@ body.survival-mode .sbar { display: flex; }
   border-radius: var(--radius-sm);
 }
 .xbtn2:hover { background: var(--gold-soft); }
+.send-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
 
 /* ═══════════════════════════════════════════════════════════
    12. MODALES
