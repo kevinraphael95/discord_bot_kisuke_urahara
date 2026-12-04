@@ -468,10 +468,10 @@ function showDRes(won) {
   b.classList.remove('win', 'lose');
   b.classList.add('on', won ? 'win' : 'lose');
   $('rttl').textContent  = won ? '⚔ BIEN JOUÉ !' : '💀 ÉCHEC';
-  $('rchar').textContent = 'Personnage : ' + tgt.n;
+  $('rchar').textContent = tgt.n;
   $('rdesc').textContent = won
-    ? `${tgt.n} trouvé en ${dG.length} essai${dG.length > 1 ? 's' : ''}.`
-    : `${tgt.n} · ${tgt.r} · ${tgt.st} · Cheveux : ${tgt.hc} · ${tgt.w}V/${tgt.l}D · ${tgt.bday}`;
+    ? `Trouvé en ${dG.length} essai${dG.length > 1 ? 's' : ''}.`
+    : `${tgt.r} · ${tgt.st} · Cheveux : ${tgt.hc} · ${tgt.w}V/${tgt.l}D · ${tgt.bday}`;
   $('gi').disabled = true; $('gbtn').disabled = true;
   setImg($('r-img'), tgt); $('r-img').alt = tgt.n;
   tick();
