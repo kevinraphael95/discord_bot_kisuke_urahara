@@ -168,7 +168,7 @@ const CHARS = [
   {n:"Yammy Llargo", r:"Arrancar", sx:"M", chapter:"190", arc:"Arrancar : Invasion du monde des humains (3.1)", af:"Espada", d:4, st:"Mort", hc:"Chauve", bday:"03/04", w:3, l:1, draw:0, img:"assets/personnages/yammy-llargo.png"},
 
   // ============================================================
-  // EX-ESPADA & ARRANCAR NOTABLES
+  // EX-ESPADA & DIVERS ESPADAS
   // ============================================================
   {n:"Kukkapuro", r:"Arrancar", sx:"M", chapter:"342", arc:"Arrancar : Bataille de Karakura (3.4)", af:"Hueco Mundo", d:5, st:"Vivant", hc:"Chauve", bday:"04/04", w:0, l:0, draw:0, img:"assets/personnages/kukkapuro.png"},
   {n:"Nelliel Tu Odelschwanck", r:"Arrancar", sx:"F", chapter:"245", arc:"Arrancar : Invasion du Hueco Mundo (3.2)", af:"Hueco Mundo", d:4, st:"Vivant", hc:"Vert", bday:"24/04", w:4, l:1, draw:0, img:"assets/personnages/nelliel-tu-odelschwanck.png"},
@@ -225,6 +225,7 @@ const CHARS = [
   // AUTRES
   {n:"Aisslinger Wernarr", r:"Arrancar", sx:"M", chapter:"44", arc:"Le Shinigami Remplaçant (1)", af:"Armée d'Aizen", d:2, st:"Mort", hc:"Noir", bday:"23/11", w:0, l:1, draw:0, img:"assets/personnages/aisslinger-wernarr.png"},
   {n:"Demoura Zodd", r:"Arrancar", sx:"M", chapter:"241", arc:"Arrancar : Invasion du Hueco Mundo (3.2)", af:"Armée d'Aizen", d:2, st:"Mort", hc:"Noir", bday:"27/07", w:0, l:1, draw:0, img:"assets/personnages/demoura-zodd.png"},
+  {n:"Rudbornn Chelute", alias:["Rudobone"], r:"Arrancar", sx:"M", chapter:"254", arc:"Arrancar : Invasion du Hueco Mundo (3.2)", af:"Armée d'Aizen", d:2, st:"Incertain", hc:"Chauve", bday:"08/01", w:0, l:1, draw:0, img:"assets/personnages/rudbornn-chelute.png"},
   
   // ============================================================
   // HOLLOWS
