@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Debug Guesser — Kisuke Urahara</title>
-
 <script>
   (function() {
     const saved = localStorage.getItem('theme');
@@ -13,16 +12,60 @@
     document.documentElement.setAttribute('data-theme', saved || system);
   })();
 </script>
-
-<link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/guesser.css">
-
 <script src="js/nav.js" defer></script>
 <script src="js/theme.js" defer></script>
 <script src="js/data.js"></script>
-
+<style>
+.dbg{--e:#e5484d;--w:#f5a524;--o:#30a46c;max-width:1100px;margin:0 auto;padding:24px 20px 80px;display:flex;flex-direction:column;gap:20px}
+.dbg h1{font-family:var(--font-display);font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:800;text-align:center;color:var(--fg)}
+.dbg h1 em{font-style:normal;color:var(--accent)}
+.dbg .sub{text-align:center;color:var(--fg-mute);font-size:13px;margin-top:-10px}
+.dbg .sub a{color:var(--accent);cursor:pointer}
+.dbg code{background:var(--bg-soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:12px}
+.card-b{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.kpi small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-mute)}
+.kpi b{display:block;font-family:var(--font-display);font-size:24px;color:var(--accent);margin:4px 0 2px;line-height:1.15}
+.kpi span{font-size:12px;color:var(--fg-soft)}
+.kpi.err b{color:var(--e)}.kpi.warn b{color:var(--w)}.kpi.ok b{color:var(--o)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tools label{display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-mute)}
+.tools input,.tools select{background:var(--bg-soft);border:1px solid var(--line-2);color:var(--fg);border-radius:var(--radius-sm);padding:9px 12px;font:inherit;font-size:13px;text-transform:none;letter-spacing:0;font-weight:400;width:100%}
+.btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.chip{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);padding:9px 16px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.chip.alt{background:var(--bg-soft);color:var(--fg);border:1px solid var(--line-2)}
+.count{font-size:12px;color:var(--fg-mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.fc{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:110px 1fr}
+.fc.err{border-color:var(--e)}.fc.warn{border-color:var(--w)}
+.fc-img{position:relative;background:var(--bg-soft);min-height:150px}
+.fc-img img,.noimg{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.noimg{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:11px;color:var(--e);font-weight:700}
+.fc-idx{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;z-index:1}
+.fc-badge{position:absolute;bottom:6px;left:6px;right:6px;text-align:center;color:#fff;font-size:10px;font-weight:700;padding:3px 4px;border-radius:4px;z-index:1}
+.fc-badge.err{background:var(--e)}.fc-badge.warn{background:var(--w)}.fc-badge.ok{background:var(--o)}
+.fc-body{padding:12px 14px;min-width:0}
+.fc-name{font-family:var(--font-display);font-size:17px;font-weight:800;color:var(--accent);margin:0 0 8px}
+.fc-name.bad{color:var(--e)}
+dl{margin:0}
+.row{display:grid;grid-template-columns:92px 1fr;gap:8px;font-size:12px;padding:3px 6px;border-radius:4px}
+.row dt{color:var(--fg-mute);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding-top:1px}
+.row dd{margin:0;color:var(--fg-soft);word-break:break-word}
+.row.err{background:color-mix(in srgb,var(--e) 14%,transparent)}.row.err dd{color:var(--e);font-weight:700}
+.row.warn{background:color-mix(in srgb,var(--w) 14%,transparent)}.row.warn dd{color:var(--w);font-weight:700}
+.row em{opacity:.7}
+.stars{color:var(--gold,#f5a524);letter-spacing:1px}
+.dim{color:var(--fg-mute);font-size:11px}
+.path{font-size:11px}
+.plist{margin:8px 0 0;padding:0;list-style:none;font-size:11.5px}
+.plist li{padding:2px 0}
+.plist li.err{color:var(--e)}.plist li.err::before{content:'✖ '}
+.plist li.warn{color:var(--w)}.plist li.warn::before{content:'⚠ '}
+.empty{grid-column:1/-1;text-align:center;color:var(--fg-mute);padding:40px 0;font-size:14px}
+@media(max-width:760px){.fc{grid-template-columns:90px 1fr}}
+</style>
 </head>
 <body>
 
@@ -40,62 +83,63 @@
     </ul>
     <div class="nav-actions">
       <button class="theme-btn" id="themeBtn" aria-label="Changer le thème"></button>
-      <button class="nav-burger" id="navBurger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
-
 <div class="nav-mobile" id="navMobile">
-  <a data-nav="install">Installation</a>
-  <a data-nav="commandes">Commandes</a>
-  <a data-nav="guesser">Guesser</a>
-  <a data-nav="minijeux">Mini-jeux</a>
+  <a data-nav="install">Installation</a><a data-nav="commandes">Commandes</a>
+  <a data-nav="guesser">Guesser</a><a data-nav="minijeux">Mini-jeux</a>
 </div>
 
 <main class="dbg">
-  <h1>Debug Guesser</h1>
+  <h1>Debug <em>Guesser</em></h1>
   <p class="sub">Toutes les fiches de <code>data.js</code> avec détection des problèmes. <a data-nav="guesser">← Retour au Guesser</a></p>
 
-  <div class="stats" id="stats"></div>
+  <div class="kpis" id="stats"></div>
 
-  <div class="bar">
-    <label>Recherche
-      <input type="search" id="q" placeholder="Nom du personnage…" autocomplete="off">
-    </label>
-    <label>Race <select id="f-r"></select></label>
-    <label>Genre <select id="f-sx"></select></label>
-    <label>Arc <select id="f-arc"></select></label>
-    <label>Affiliation <select id="f-af"></select></label>
-    <label>Force <select id="f-d"></select></label>
-    <label>Statut <select id="f-st"></select></label>
-    <label>Cheveux <select id="f-hc"></select></label>
-    <label>Problèmes
-      <select id="f-p">
-        <option value="">Tous</option>
-        <option value="any">Erreurs + avertissements</option>
-        <option value="err">Erreurs seulement</option>
-        <option value="warn">Avertissements seulement</option>
-        <option value="ok">Sans problème</option>
-      </select>
-    </label>
-    <label>Tri
-      <select id="sort">
-        <option value="file">Ordre du fichier</option>
-        <option value="name">Nom (A→Z)</option>
-        <option value="force">Force (décroissante)</option>
-        <option value="chapter">Chapitre</option>
-        <option value="problems">Problèmes d'abord</option>
-      </select>
-    </label>
-    <button class="btn-dbg" id="reset" type="button">Réinitialiser</button>
-    <button class="btn-dbg" id="copy" type="button">📋 Copier le rapport</button>
+  <div class="card-b">
+    <div class="tools">
+      <label>Recherche<input type="search" id="q" placeholder="Nom du personnage…" autocomplete="off"></label>
+      <label>Race<select id="f-r"></select></label>
+      <label>Genre<select id="f-sx"></select></label>
+      <label>Arc<select id="f-arc"></select></label>
+      <label>Affiliation<select id="f-af"></select></label>
+      <label>Force<select id="f-d"></select></label>
+      <label>Statut<select id="f-st"></select></label>
+      <label>Cheveux<select id="f-hc"></select></label>
+      <label>Problèmes
+        <select id="f-p">
+          <option value="">Tous</option>
+          <option value="any">Erreurs + avertissements</option>
+          <option value="err">Erreurs seulement</option>
+          <option value="warn">Avertissements seulement</option>
+          <option value="ok">Sans problème</option>
+        </select>
+      </label>
+      <label>Tri
+        <select id="sort">
+          <option value="file">Ordre du fichier</option>
+          <option value="name">Nom (A→Z)</option>
+          <option value="force">Force (décroissante)</option>
+          <option value="chapter">Chapitre</option>
+          <option value="problems">Problèmes d'abord</option>
+        </select>
+      </label>
+    </div>
+    <div class="btns">
+      <button class="chip alt" id="reset" type="button">Réinitialiser</button>
+      <button class="chip" id="copy" type="button">📋 Copier le rapport</button>
+    </div>
   </div>
 
   <div class="count" id="count"></div>
   <div class="grid" id="grid"></div>
 </main>
+
+<footer>
+  <div class="footer-inner"><span>© kevinraphael95 · MIT License</span></div>
+</footer>
 
 <script>
 (function () {
@@ -288,13 +332,13 @@
     const w = LIST.filter((x) => x.lvl === 'warn').length;
     const ok = n - e - w;
     const imgKo = LIST.filter((x) => { const s = imgState.get(x.c); return s && !s.ok; }).length;
-    const pending = imgDone < n ? ' <span class="dim">(images : ' + imgDone + '/' + n + ')</span>' : '';
+    const pending = imgDone < n ? 'images vérifiées : ' + imgDone + '/' + n : 'images vérifiées';
     $('stats').innerHTML =
-      '<div class="stat"><strong>' + n + '</strong>personnages' + pending + '</div>' +
-      '<div class="stat err"><strong>' + e + '</strong>avec erreurs</div>' +
-      '<div class="stat warn"><strong>' + w + '</strong>avec avertissements</div>' +
-      '<div class="stat ok"><strong>' + ok + '</strong>sans problème</div>' +
-      '<div class="stat ' + (imgKo ? 'err' : '') + '"><strong>' + imgKo + '</strong>images KO</div>';
+      '<div class="kpi"><small>Personnages</small><b>' + n + '</b><span>' + pending + '</span></div>' +
+      '<div class="kpi err"><small>Avec erreurs</small><b>' + e + '</b><span>à corriger</span></div>' +
+      '<div class="kpi warn"><small>Avec avertissements</small><b>' + w + '</b><span>à vérifier</span></div>' +
+      '<div class="kpi ok"><small>Sans problème</small><b>' + ok + '</b><span>fiches propres</span></div>' +
+      '<div class="kpi ' + (imgKo ? 'err' : 'ok') + '"><small>Images KO</small><b>' + imgKo + '</b><span>introuvables ou illisibles</span></div>';
   }
 
   function render() {
