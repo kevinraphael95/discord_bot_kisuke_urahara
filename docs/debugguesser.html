@@ -37,17 +37,21 @@
 .chip{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);padding:9px 16px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
 .chip.alt{background:var(--bg-soft);color:var(--fg);border:1px solid var(--line-2)}
 .count{font-size:12px;color:var(--fg-mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.fc{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:110px 1fr}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.fc{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
 .fc.err{border-color:var(--e)}.fc.warn{border-color:var(--w)}
-.fc-img{position:relative;background:var(--bg-soft);min-height:150px}
+.fc-head{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.fc-img{flex:none;width:76px;height:76px;border-radius:var(--radius-sm);overflow:hidden;background:var(--bg-soft);border:1px solid var(--line-2)}
+.fc-img a{display:block;width:100%;height:100%}
 .fc-img img,.noimg{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.fc-id{min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.fc-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .noimg{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:11px;color:var(--e);font-weight:700}
-.fc-idx{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;z-index:1}
-.fc-badge{position:absolute;bottom:6px;left:6px;right:6px;text-align:center;color:#fff;font-size:10px;font-weight:700;padding:3px 4px;border-radius:4px;z-index:1}
+.fc-idx{background:var(--bg-soft);border:1px solid var(--line-2);color:var(--fg-mute);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px}
+.fc-badge{color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px}
 .fc-badge.err{background:var(--e)}.fc-badge.warn{background:var(--w)}.fc-badge.ok{background:var(--o)}
-.fc-body{padding:12px 14px;min-width:0}
-.fc-name{font-family:var(--font-display);font-size:17px;font-weight:800;color:var(--accent);margin:0 0 8px}
+.fc-body{padding:10px 14px 12px;min-width:0}
+.fc-name{font-family:var(--font-display);font-size:17px;font-weight:800;color:var(--accent);margin:0;line-height:1.2}
 .fc-name.bad{color:var(--e)}
 dl{margin:0}
 .row{display:grid;grid-template-columns:92px 1fr;gap:8px;font-size:12px;padding:3px 6px;border-radius:4px}
@@ -64,7 +68,6 @@ dl{margin:0}
 .plist li.err{color:var(--e)}.plist li.err::before{content:'✖ '}
 .plist li.warn{color:var(--w)}.plist li.warn::before{content:'⚠ '}
 .empty{grid-column:1/-1;text-align:center;color:var(--fg-mute);padding:40px 0;font-size:14px}
-@media(max-width:760px){.fc{grid-template-columns:90px 1fr}}
 </style>
 </head>
 <body>
@@ -297,8 +300,8 @@ dl{margin:0}
     const st = imgState.get(c);
     const dims = st && st.ok ? '<span class="dim">' + st.w + '×' + st.h + '</span>' : '';
     const imgBox = c.img
-      ? '<img src="' + esc(c.img) + '" alt="' + esc(c.n) + '" loading="lazy" ' +
-        'onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'noimg\',textContent:\'Image introuvable\'}))">'
+      ? '<a href="' + esc(c.img) + '" target="_blank" rel="noopener"><img src="' + esc(c.img) + '" alt="' + esc(c.n) + '" loading="lazy" ' +
+        'onerror="this.parentNode.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'noimg\',textContent:\'Image introuvable\'}))"></a>'
       : '<div class="noimg">Pas d\'image</div>';
 
     const badge = lvl === 'err' ? '✖ ' + p.filter((x) => x.lvl === 'err').length + ' erreur(s)'
@@ -306,9 +309,14 @@ dl{margin:0}
                 : '✔ OK';
 
     return '<article class="fc ' + lvl + '">' +
-      '<div class="fc-img"><span class="fc-idx">#' + (i + 1) + '</span><span class="fc-badge ' + lvl + '">' + badge + '</span>' + imgBox + '</div>' +
+      '<div class="fc-head">' +
+        '<div class="fc-img">' + imgBox + '</div>' +
+        '<div class="fc-id">' +
+          '<h3 class="fc-name' + ((by.n || []).length ? ' bad' : '') + '">' + raw(c.n) + '</h3>' +
+          '<div class="fc-meta"><span class="fc-idx">#' + (i + 1) + '</span><span class="fc-badge ' + lvl + '">' + badge + '</span></div>' +
+        '</div>' +
+      '</div>' +
       '<div class="fc-body">' +
-        '<h3 class="fc-name' + ((by.n || []).length ? ' bad' : '') + '">' + raw(c.n) + '</h3>' +
         '<dl>' +
           row('r', 'Race', raw(c.r)) +
           row('sx', 'Genre', raw(c.sx)) +
