@@ -904,3 +904,12 @@ body.survival-mode .sbar { display: flex; }
 .dbg .empty { padding: 2.5rem; text-align: center; opacity: .6; }
 /* neutralise le .row du guesser (grille 11 colonnes) dans la page debug */
 .dbg .row { min-width: 0; overflow: visible; margin-bottom: 0; animation: none; }
+
+/* ═══════════ TABLEAU : TEXTES PLUS GROS (desktop) ═══════════ */
+@media (min-width: 701px) {
+  .gwrap { max-width: 80rem; }
+  .tw .th div { font-size: 0.8125rem; }
+  .tw .cell { font-size: 0.9375rem; min-height: 3rem; padding: 6px; }
+  .tw .cell.name-cell { font-size: 1.0625rem; padding-left: 0.625rem; }
+  .tw .row-img { width: 3.25rem; height: 4rem; }
+}
