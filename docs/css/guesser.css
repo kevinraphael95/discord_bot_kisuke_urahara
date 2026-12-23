@@ -271,7 +271,7 @@ body.survival-mode .sbar { display: flex; }
   background: var(--bg);
   border: 1px solid var(--line-2);
   border-radius: var(--radius);
-  max-height: 20rem;
+  max-height: 28rem;
   overflow-y: auto;
   z-index: 300;
   box-shadow:
@@ -285,7 +285,7 @@ body.survival-mode .sbar { display: flex; }
   gap: 0.75rem;
   padding: 0.625rem 1rem;
   cursor: pointer;
-  font-size: 0.875rem;
+  font-size: 1.75rem;
   font-weight: 600;
   color: var(--fg);
   border-bottom: 1px solid var(--line);
@@ -818,7 +818,7 @@ body.survival-mode .sbar { display: flex; }
 
   /* Autocomplete */
   .acl { max-height: 13.75rem; }
-  .aci { padding: 0.5rem 0.75rem; font-size: 0.8125rem; gap: 0.625rem; }
+  .aci { padding: 0.5rem 0.75rem; font-size: 1.625rem; gap: 0.625rem; }
   .aci-img { width: 2.125rem; height: 2.625rem; }
 
   /* ─── On cache le tableau, on affiche les cards ─── */
