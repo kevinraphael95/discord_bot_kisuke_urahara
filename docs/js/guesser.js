@@ -281,7 +281,7 @@ function mkRow(m, f, target) {
 
   f.forEach(x => {
     const c = document.createElement('div'); c.className = 'cell ' + x.s;
-    c.innerHTML = x.v + (x.a ? `<span style="font-size:7px;margin-left:2px">${x.a}</span>` : '');
+    c.innerHTML = x.v + (x.a ? `<span class="arr ${x.a === '▲' ? 'up' : 'down'}">${x.a}</span>` : '');
     row.appendChild(c);
   });
   $('gr').prepend(row);
