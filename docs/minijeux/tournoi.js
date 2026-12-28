@@ -75,9 +75,13 @@ function buildRound(chars) {
   showMatch();
 }
 
-// Mélange un tableau (Fisher-Yates non nécessaire ici, suffisant)
+// Mélange un tableau (Fisher-Yates)
 function shuffle(arr) {
-  return arr.sort(() => Math.random() - 0.5);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
 }
 
 /* ───────────────────────────────────────────────────────────────────

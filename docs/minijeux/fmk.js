@@ -11,7 +11,7 @@
 
    Sections :
      1. ÉTAT GLOBAL
-     2. EXCLUSIONS
+     2. PERSONNAGES AUTORISÉS
      3. GÉNÉRATION DU TRIO
      4. CHOIX DU JOUEUR
      5. AFFICHAGE DES CARTES
@@ -28,17 +28,20 @@ let trioActuel = [];                                       // Les 3 persos affic
 let choix = { fuck: null, marry: null, kill: null };       // Choix du joueur
 
 /* ───────────────────────────────────────────────────────────────────
-   2. EXCLUSIONS
-   Persos que l'on ne veut jamais voir apparaître dans ce jeu
+   2. PERSONNAGES AUTORISÉS
+   Liste blanche : uniquement des adultes. Ne jamais ajouter de mineur.
    ─────────────────────────────────────────────────────────────────── */
 
-const EXCLUSIONS = [
-  "Chizuru Honsho", "Hiyori Sarugaki", "Ichigo Kurosaki", "Jinta Hanakari",
-  "Karin Kurosaki", "Keigo Asano", "Lilynette Gingerbuck", "Loly Aivirrne",
-  "Mizuiro Kojima", "Momo Hinamori", "Orihime Inoue", "Riruka Dokugamine",
-  "Tatsuki Arisawa", "Uryuu Ishida", "Ururu Tsumugiya", "Yachiru Kusajishi",
-  "Yukio Hans Vorarlberna", "Yuzu Kurosaki"
-];
+const cle = n => n.toLowerCase().replace(/ou/g, "o").replace(/uu/g, "u").replace(/[^a-z]/g, "");
+
+const ADULTES = new Set([
+  "Kisuke Urahara", "Yoruichi Shihouin", "Sousuke Aizen", "Byakuya Kuchiki", "Renji Abarai",
+  "Kenpachi Zaraki", "Shunsui Kyouraku", "Juushirou Ukitake", "Rangiku Matsumoto", "Retsu Unohana",
+  "Gin Ichimaru", "Kaname Tousen", "Mayuri Kurotsuchi", "Shuuhei Hisagi", "Izuru Kira",
+  "Ikkaku Madarame", "Yumichika Ayasegawa", "Isane Kotetsu", "Nanao Ise", "Shinji Hirako",
+  "Grimmjow Jaegerjaquez", "Ulquiorra Cifer", "Nnoitra Gilga", "Tier Harribel", "Coyote Starrk",
+  "Isshin Kurosaki", "Kuukaku Shiba", "Kensei Muguruma"
+].map(cle));
 
 /* ───────────────────────────────────────────────────────────────────
    3. GÉNÉRATION DU TRIO
@@ -56,9 +59,9 @@ function genererTrio() {
   // Vérifie que data.js est bien chargé
   if (typeof CHARS === 'undefined') return;
 
-  // Filtre les persos exclus puis tire 3 au hasard
-  const listeFiltree = CHARS.filter(p => !EXCLUSIONS.includes(p.n));
-  for (let i = 0; i < 3; i++) {
+  // Garde les adultes puis tire 3 au hasard
+  const listeFiltree = CHARS.filter(p => ADULTES.has(cle(p.n)));
+  for (let i = 0; i < 3 && listeFiltree.length; i++) {
     const idx = Math.floor(Math.random() * listeFiltree.length);
     trioActuel.push(listeFiltree.splice(idx, 1)[0]);
   }
@@ -111,7 +114,7 @@ function afficherTrio() {
     const carte = document.createElement('div');
     carte.className = 'card';
     carte.innerHTML = `
-      <img src="${image}" alt="${perso.n}" onerror="this.src='https://via.placeholder.com/200x200?text=No+Image'">
+      <img src="${image}" alt="${perso.n}" onerror="this.onerror=null;this.src='../assets/personnages/default.png'">
       <div class="card-body">
         <h3>${perso.n}</h3>
         <div class="buttons-list">
@@ -139,7 +142,7 @@ function validerChoix() {
       <p>💀 <strong>Kill :</strong> ${choix.kill}</p>
     </div>
   `;
-  document.getElementById('resultBox').style.display = 'block';
+  document.getElementById('resultBox').style.display = 'flex';
 }
 
 /* ───────────────────────────────────────────────────────────────────

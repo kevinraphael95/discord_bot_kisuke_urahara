@@ -83,14 +83,14 @@
         <div class="sstat"><span class="sv" id="sBest">0</span><span class="sl">Record</span></div>
         <div class="sstat"><span class="sv" id="sRound">0</span><span class="sl">Manche</span></div>
       </div>
-      <div style="display:flex;gap:6px;justify-content:center" id="triesRow"></div>
+      <div class="tries-row" id="triesRow"></div>
       <div id="inputBox" style="display:none">
         <div class="input-row">
           <input type="number" id="chapInput" placeholder="Tome (1 – 74)" min="1" max="74" onkeydown="if(event.key==='Enter') submit()" />
           <button class="btn-choice" onclick="submit()">Valider</button>
         </div>
       </div>
-      <div id="histBox" style="display:flex;flex-direction:column;gap:4px"></div>
+      <div id="histBox" class="stack"></div>
       <div id="result" class="result-box" style="display:none">
         <div class="res-title" id="resTtl"></div>
         <div class="res-info" id="resChap"></div>

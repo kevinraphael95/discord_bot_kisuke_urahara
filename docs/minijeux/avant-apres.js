@@ -289,5 +289,5 @@ function showState(state) {
   });
   const map = { loading: 'loadBox', game: 'gameBox', result: 'resultBox', error: 'errorBox' };
   const target = $(map[state]);
-  if (target) target.style.display = 'flex';
+  if (target) target.style.display = state === 'game' ? 'block' : 'flex';
 }

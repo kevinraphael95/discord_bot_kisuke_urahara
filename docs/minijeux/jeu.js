@@ -381,7 +381,7 @@ function submit() {
   }
 
   // Bonne réponse ?
-  if (isClose(val, normalize(current.name))) {
+  if (isClose(val, current.name)) {
     sessionGuesses.push({ name: raw, correct: true });
     renderGuessList();
     win();
@@ -493,9 +493,9 @@ function normalize(s) {
     .replace(/[^a-z0-9]/g, "");
 }
 
-// Comparaison souple : égal, ou l'un contient l'autre
-function isClose(a, b) {
-  return a === b || b.includes(a) || a.includes(b);
+// Accepte le nom complet, le prénom ou le nom (pas un simple morceau de mot)
+function isClose(val, name) {
+  return val === normalize(name) || name.split(" ").some(p => val === normalize(p));
 }
 
 // Échappe le HTML pour éviter l'injection

@@ -181,7 +181,7 @@ async function loadVolume(attempt = 0, netFails = 0) {
   // 5. Affiche le jeu
   $("loadBox").style.display = "none";
   $("imgBox").style.display = "block";
-  $("inputBox").style.display = "flex";
+  $("inputBox").style.display = "block";
 
   updStats();
 }
