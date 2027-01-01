@@ -292,6 +292,23 @@ body.survival-mode .sbar { display: flex; }
     0 0 0 1px rgba(0,0,0,.5);
 }
 .acl:empty { display: none; }
+
+/* Barre de défilement de la liste */
+.acl { scrollbar-width: auto; scrollbar-color: auto; }
+.acl::-webkit-scrollbar { width: 0.875rem; }
+.acl::-webkit-scrollbar-track { background: transparent; margin-block: var(--radius); }
+.acl::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  background-clip: padding-box;
+  border: 0.25rem solid transparent;
+  border-radius: 999px;
+}
+.acl::-webkit-scrollbar-button { display: none; }
+body.survival-mode .acl::-webkit-scrollbar-thumb { background-color: var(--gold); }
+@supports not selector(::-webkit-scrollbar) {
+  .acl { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+  body.survival-mode .acl { scrollbar-color: var(--gold) transparent; }
+}
 .aci {
   display: flex;
   align-items: center;
